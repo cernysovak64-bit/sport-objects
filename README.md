@@ -130,7 +130,8 @@ mvn compile exec:java -Dexec.mainClass=Main
 ### Задача 1. Количество объектов по регионам
 Вывод в консоль:
 
-![Задача 1, консоль](screenshots/02_task1_console.png)
+![Задача 1, консоль, часть 1](screenshots/02_task1_console_a.png)
+![Задача 1, консоль, часть 2](screenshots/02_task1_console_b.png)
 
 Диаграмма:
 
