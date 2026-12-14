@@ -6,9 +6,6 @@ import java.sql.Statement;
 import java.sql.Types;
 import java.util.List;
 
-/**
- * Работа с файлом БД SQLite: создание таблиц и сохранение объектов.
- */
 public class Database implements AutoCloseable {
 
     private final Connection connection;
@@ -24,7 +21,6 @@ public class Database implements AutoCloseable {
         return connection;
     }
 
-    /** Пересоздаёт таблицы, чтобы повторный запуск не дублировал данные. */
     public void createSchema() throws SQLException {
         try (Statement st = connection.createStatement()) {
             st.execute("DROP TABLE IF EXISTS sport_object");
@@ -46,7 +42,6 @@ public class Database implements AutoCloseable {
         }
     }
 
-    /** Сохраняет все регионы и объекты одной транзакцией. */
     public void saveAll(List<Region> regions, List<SportObject> objects) throws SQLException {
         connection.setAutoCommit(false);
         try {

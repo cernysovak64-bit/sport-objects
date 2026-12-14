@@ -5,7 +5,6 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-/** SQL-запросы к базе по заданию варианта 3. */
 public class Queries {
 
     /** Задача 1: количество объектов по регионам; Москва и Московская область объединены. */
@@ -19,13 +18,11 @@ public class Queries {
             GROUP BY region_group
             ORDER BY cnt DESC, region_group""";
 
-    /** Задача 2: общее число объектов и число регионов (для расчёта среднего). */
     public static final String TOTALS = """
             SELECT COUNT(*), COUNT(DISTINCT region_id)
             FROM sport_object
             WHERE region_id IS NOT NULL""";
 
-    /** Задача 2: среднее количество объектов спорта в регионе. */
     public static final String AVERAGE_PER_REGION = """
             SELECT AVG(cnt)
             FROM (SELECT COUNT(*) AS cnt
@@ -33,7 +30,6 @@ public class Queries {
                   WHERE region_id IS NOT NULL
                   GROUP BY region_id)""";
 
-    /** Задача 3: регионы по убыванию количества объектов (первые 3). */
     public static final String TOP_REGIONS = """
             SELECT r.name, COUNT(*) AS cnt
             FROM sport_object o
@@ -56,7 +52,6 @@ public class Queries {
         return readRegionCounts(TOP_REGIONS);
     }
 
-    /** Возвращает {всего объектов с регионом, число регионов}. */
     public int[] totals() throws SQLException {
         try (Statement st = connection.createStatement();
              ResultSet rs = st.executeQuery(TOTALS)) {

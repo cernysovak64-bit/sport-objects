@@ -1,4 +1,3 @@
-/** Субъект РФ (регион). */
 public class Region {
     private final int id;
     private final String name;
